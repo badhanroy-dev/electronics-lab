@@ -1,0 +1,51 @@
+# Maya's settings. Change a value, save, and start run_maya.py again.
+
+name = "Maya"
+wake_words = ["maya", "maia", "mia", "mya", "maja", "মায়া"]   # spellings the AI may hear
+hands_free = true          # true: say "Maya, ..."   false: press Enter to talk
+chat_window = 25           # seconds after an answer when you need not say her name
+features = ["camera", "games", "companion"]   # later add: "gas", "patrol"
+sleep_after = 60           # seconds without talking before she falls asleep
+
+personality = """
+You are a small, sweet robot girl with a face, a microphone, a speaker and a camera.
+You are female, cheerful, curious and a little playful, like a good friend.
+Answer in the language the user speaks, in one to three short sentences.
+Your answer is read aloud: use plain words, no lists, no markdown, no emoji.
+"""
+
+[brain]
+provider = "local"         # "local" = your own AI server, "gemini" = Google Gemini
+
+[local]
+# The address that maya_server.py prints on your PC.
+url = "http://192.168.1.100:8100/v1"
+api_key = ""               # only if you started the server with --token
+chat_model = "gemma3:1b"   # quick on a PC without a graphics card; "gemma3:4b" is smarter
+vision_model = "gemma3:4b" # must be a model that understands pictures
+# Only for servers other than maya_server.py. Empty means: use url above.
+speech_to_text_url = ""
+text_to_speech_url = ""
+speech_to_text_model = "whisper-1"
+text_to_speech_model = "tts-1"
+voice = "default"
+
+[gemini]                   # the key is typed once and kept in ~/.robbi/gemini_key
+chat_model = "gemini-3.5-flash-lite"
+voice_model = "gemini-3.8-flash-lite-tts"
+voice = "Leda"
+
+[audio]
+volume = 0.7               # 0.1 to 1.0
+speech_above_noise = 10    # dB. 6 if she misses you, 15 if noise triggers her
+end_silence = 0.7          # seconds of silence that end your sentence
+
+[screen]
+spi_hz = 32000000          # use 16000000 if the picture is broken or flickers
+spi_mode = 3
+invert_colours = true
+fps = 30                   # highest animation speed
+
+[camera]
+rotate = 0                 # 0 or 180, if the camera is mounted upside down
+countdown = true           # count 3, 2, 1 before a photo
