@@ -1,0 +1,3 @@
+# Version 2 can no longer pronounce English text by itself, so stay on 1.13.
+sherpa-onnx==1.13.8
+numpy
